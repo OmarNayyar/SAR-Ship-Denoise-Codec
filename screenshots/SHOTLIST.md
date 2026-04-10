@@ -1,37 +1,53 @@
 # Screenshot Shot List
 
-## Best Sample Ids To Try First
+## Best Ship-Focused Sample Ids To Try First
 
-Use these fixed validation sample ids in the Streamlit app first:
+Use these in the Streamlit app with:
 
-- `855`
-- `1704`
-- `1140`
-- `626`
-- `632`
-- `1257`
+- `Compare all 3 = on`
+- `Sample source = Ship-focused raw crop`
 
-These were selected from the validation cache because they have strong visible structure and relatively large disagreement between `baseline`, `n2n`, and `merlinmask`.
+- `0`
+- `1`
+- `2`
+- `3`
+
+These ids come from the new annotation-guided ship crop mode, so they are much more readable to a casual viewer than the older validation-cache patches.
 
 Reference preview:
 
-- `screenshots/20260410_candidate_compare_grid.png`
+- `screenshots/hero/20260410_ship_hero_compare_candidates.png`
+- `screenshots/hero/20260410_raw_ship_candidates.png`
+
+## Best Exported Hero Panels Already On Disk
+
+These are the strongest repo-ready visuals right now:
+
+- `screenshots/hero/20260410_hero_ship_01_P0130_2400_3200_4800_5600.png`
+- `screenshots/hero/20260410_hero_ship_02_P0130_3600_4400_6600_7400.png`
+- `screenshots/hero/20260410_hero_ship_03_P0130_4200_5000_7200_8000.png`
+- `screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png`
+
+The clearest single panel for GitHub and LinkedIn is usually:
+
+- `screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png`
 
 ## Recommended Streamlit Screenshots
 
-### 1. Best Side-by-Side Comparison
+### 1. Best Ship-Focused Compare-All Shot
 
 Filename:
 
-- `screenshots/streamlit_compare_all_fixed855.png`
+- `screenshots/streamlit/streamlit_ship_focus_compare_all_id0.png`
 
 How:
 
 1. Run `streamlit run apps/streamlit_app.py`
 2. Enable `Compare all 3`
-3. Set `Fixed sample id` to `855`
-4. Keep corruption preset at `Default`
-5. Capture the full view showing:
+3. Set `Sample source = Ship-focused raw crop`
+4. Set `Fixed sample id = 0`
+5. Keep corruption preset at `Default`
+6. Capture the full view showing:
    - `cleanProxy`
    - `A_eval`
    - `mask`
@@ -42,63 +58,60 @@ How:
 
 Why:
 
-- Good for the report because it shows the full denoising setup in one image.
+- Best app-native hero shot right now because the ship silhouette is visible without needing much explanation.
 
-### 2. Ship / Structure Focused Alternate
+### 2. Alternate Ship-Focused Compare-All Shot
 
 Filename:
 
-- `screenshots/streamlit_compare_all_fixed1704.png`
+- `screenshots/streamlit/streamlit_ship_focus_compare_all_id1.png`
 
 How:
 
 1. Keep `Compare all 3` enabled
-2. Set `Fixed sample id` to `1704`
-3. Capture the same layout
+2. Keep `Sample source = Ship-focused raw crop`
+3. Set `Fixed sample id = 1`
+4. Capture the same layout
 
 Why:
 
-- Good backup option if sample `855` feels too noisy or not ship-like enough in the final screenshot.
+- Good backup if sample `0` feels too busy.
 
-### 3. MERLIN Difference Shot
+### 3. Legacy Validation-Patch Compare Shot
 
 Filename:
 
-- `screenshots/streamlit_merlin_focus_fixed626.png`
+- `screenshots/streamlit/streamlit_compare_all_fixed855.png`
 
-How:
+Why:
 
-1. Disable `Compare all 3`
-2. Select `merlinmask_best`
-3. Set `Fixed sample id` to `626`
-4. Keep `MERLIN mask mode = pixel`, `MERLIN mask p = 0.05`, `replace = mean`
-5. Capture:
-   - `cleanProxy`
-   - `A_eval`
-   - `mask`
-   - `A_eval_masked`
-   - `merlinmask_best`
-   - `residual`
+- Still useful if you want the cleanest visual disagreement between methods, even though it is less obviously ship-like.
+
+### 4. MERLIN Difference Shot
+
+Filename:
+
+- `screenshots/streamlit/streamlit_merlin_focus_fixed626.png`
 
 Why:
 
 - Useful for explaining the self-supervised masked-input idea in the report.
 
-### 4. LinkedIn Hero Image
+### 5. LinkedIn Hero Image
 
 Filename:
 
-- `screenshots/linkedin_hero_compare_all_fixed855_crop.png`
+- `screenshots/linkedin_hero_ship_focus_id0_crop.png`
 
 How:
 
-1. Start from `streamlit_compare_all_fixed855.png`
+1. Start from `streamlit_ship_focus_compare_all_id0.png` or `screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png`
 2. Crop tighter around:
    - `A_eval`
    - `baseline_best`
    - `n2n_best`
    - `merlinmask_best`
-3. Leave `cleanProxy` visible if the crop still reads well
+3. Leave the original ship crop visible if the crop still reads well
 
 Why:
 
@@ -111,7 +124,7 @@ Note:
 - The current scripted runs log scalars to TensorBoard, not image panels.
 - TensorBoard is best for training-curve screenshots; Streamlit and `figures/` are best for human-visible denoising examples.
 
-### 5. Validation Quality Curves
+### 6. Validation Quality Curves
 
 Filename:
 
@@ -132,7 +145,7 @@ Why:
 
 - Best single TensorBoard image for the report.
 
-### 6. Validation SSIM Curves
+### 7. Validation SSIM Curves
 
 Filename:
 
@@ -148,7 +161,7 @@ Why:
 
 - Good second chart if you want both PSNR and SSIM in the report.
 
-### 7. Loss Curve
+### 8. Loss Curve
 
 Filename:
 

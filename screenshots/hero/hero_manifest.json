@@ -1,0 +1,60 @@
+{
+  "samples": [
+    {
+      "ann_id": 16098,
+      "area": 234788.0,
+      "bbox": [
+        0.0,
+        147.0,
+        800.0,
+        653.0
+      ],
+      "file_name": "P0130_2400_3200_4800_5600.jpg",
+      "image_id": 5341,
+      "panel_path": "screenshots/hero/20260410_hero_ship_01_P0130_2400_3200_4800_5600.png",
+      "rank": 1
+    },
+    {
+      "ann_id": 16099,
+      "area": 151648.0,
+      "bbox": [
+        134.0,
+        287.0,
+        666.0,
+        513.0
+      ],
+      "file_name": "P0130_3600_4400_6600_7400.jpg",
+      "image_id": 5342,
+      "panel_path": "screenshots/hero/20260410_hero_ship_02_P0130_3600_4400_6600_7400.png",
+      "rank": 2
+    },
+    {
+      "ann_id": 16100,
+      "area": 120024.0,
+      "bbox": [
+        0.0,
+        0.0,
+        532.0,
+        439.0
+      ],
+      "file_name": "P0130_4200_5000_7200_8000.jpg",
+      "image_id": 5343,
+      "panel_path": "screenshots/hero/20260410_hero_ship_03_P0130_4200_5000_7200_8000.png",
+      "rank": 3
+    },
+    {
+      "ann_id": 16095,
+      "area": 105259.0,
+      "bbox": [
+        101.0,
+        143.0,
+        699.0,
+        539.0
+      ],
+      "file_name": "P0130_1800_2600_3600_4400.jpg",
+      "image_id": 5339,
+      "panel_path": "screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png",
+      "rank": 4
+    }
+  ]
+}

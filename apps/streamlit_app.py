@@ -21,6 +21,7 @@ from src.infer.load_model import load_unet_from_checkpoint
 from src.infer.predict import build_a_eval, build_a_eval_masked, run_model_on_patch
 from src.infer.preprocess import to_tensor_gray
 from src.train.trainer import find_patch_cache, load_patch_cache
+from src.utils.hrsid_samples import load_ship_crop, rank_ship_samples, ship_sample_note
 
 
 #############################################################
@@ -50,6 +51,14 @@ def raw_jpg_paths() -> list[str]:
     if not images_dir.exists():
         return []
     return sorted(str(path) for path in images_dir.glob("*.jpg"))
+
+
+@st.cache_data(show_spinner=False)
+def ranked_ship_samples(limit: int = 64, min_area: float = 50_000.0) -> list:
+    try:
+        return rank_ship_samples(REPO_ROOT, limit=limit, min_area=min_area, unique_images=True)
+    except FileNotFoundError:
+        return []
 
 
 #############################################################
@@ -145,6 +154,16 @@ def random_clean_from_raw(seed: int, sample_cursor: int, patch_size: int) -> tup
     return to_tensor_gray(crop), f"raw JPG center crop from {img_path.relative_to(REPO_ROOT).as_posix()}"
 
 
+def clean_from_ship_candidate(sample_id: int, patch_size: int) -> tuple[torch.Tensor, str]:
+    samples = ranked_ship_samples()
+    if not samples:
+        raise FileNotFoundError("No HRSID annotation-guided ship crops are available.")
+    idx = int(sample_id) % int(len(samples))
+    sample = samples[idx]
+    crop = load_ship_crop(REPO_ROOT, sample=sample, patch_size=patch_size, context_scale=1.10, min_crop_size=192)
+    return to_tensor_gray(crop), ship_sample_note(sample)
+
+
 #############################################################
 # Rendering
 #############################################################
@@ -206,11 +225,16 @@ def main() -> None:
         fixed_sample_id = int(st.number_input("Fixed sample id", min_value=0, value=0, step=1))
 
         has_raw = bool(raw_jpg_paths())
+        has_ship_focus = bool(ranked_ship_samples())
+        source_options = ["Fixed val patch"]
+        if has_raw:
+            source_options.append("Random raw JPG crop")
+        if has_ship_focus:
+            source_options.append("Ship-focused raw crop")
         source_mode = st.radio(
             "Sample source",
-            ["Fixed val patch", "Random raw JPG crop"],
+            source_options,
             index=0,
-            disabled=not has_raw,
         )
 
         mask_mode = st.selectbox("MERLIN mask mode", ["pixel", "block"], index=0)
@@ -234,8 +258,11 @@ def main() -> None:
         model_paths = {checkpoint_method(selected_path): selected_path}
         patch_size = checkpoint_patch_size(selected_path)
 
-    if source_mode == "Fixed val patch" or not has_raw:
+    if source_mode == "Fixed val patch":
         clean, sample_note = clean_from_val_index(fixed_sample_id, patch_size)
+        sample_token = fixed_sample_id
+    elif source_mode == "Ship-focused raw crop":
+        clean, sample_note = clean_from_ship_candidate(fixed_sample_id, patch_size)
         sample_token = fixed_sample_id
     else:
         clean, sample_note = random_clean_from_raw(seed, sample_cursor, patch_size)

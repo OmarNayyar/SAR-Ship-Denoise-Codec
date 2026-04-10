@@ -8,6 +8,12 @@ Public-data-only, CV-safe repo for comparing three denoising strategies on inten
 
 Everything is set up for deterministic, CPU-friendly runs and a recruiter-friendly Streamlit demo.
 
+## Visual Preview
+
+Ship-focused comparison panel from the public HRSID JPG set:
+
+![Ship-centered denoiser comparison](screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png)
+
 ## Dataset Statement
 
 This project uses **HRSID_JPG** intensity-only JPG imagery as a public proxy dataset. The original JPG patch is treated as a **cleanProxy** target for relative comparison only. There is **no clean SAR ground truth** in this setup, and the repo does **not** use pseudo-SLC, proprietary imagery, or private data links.
@@ -117,9 +123,16 @@ The app now:
 - defaults to `checkpoints/best/baseline_best.pt`
 - supports `Compare all 3` using `baseline_best`, `n2n_best`, and `merlinmask_best`
 - supports deterministic fixed validation-patch sampling via `Fixed sample id`
+- supports `Ship-focused raw crop` mode using public HRSID annotations for clearer, more human-readable screenshots
 - keeps a lightweight raw-JPG crop mode when local public HRSID JPG files are present
 
 Screenshot assets and capture notes live under `screenshots/`, with the current shot plan in `screenshots/SHOTLIST.md`.
+
+To regenerate the ship-centered hero panels used in the screenshot pack:
+
+```bash
+python scripts/export_hero_shots.py
+```
 
 ## Results
 
