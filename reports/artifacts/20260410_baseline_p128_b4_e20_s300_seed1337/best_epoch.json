@@ -1,0 +1,10 @@
+{
+  "best_epoch": 13,
+  "checkpoint_path": "checkpoints\\best\\baseline_best.pt",
+  "epoch_time_s": 164.47828919999301,
+  "method": "baseline",
+  "run_id": "20260410_baseline_p128_b4_e20_s300_seed1337",
+  "val_loss": 0.000584587892430136,
+  "val_psnr": 23.66221572812297,
+  "val_ssim": 0.8341252107555447
+}

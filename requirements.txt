@@ -1,0 +1,10 @@
+setuptools==68.2.2
+torch
+torchvision
+numpy
+pillow
+matplotlib
+tensorboard
+streamlit
+tqdm
+scikit-image
