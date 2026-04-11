@@ -12,7 +12,7 @@ Everything is set up for deterministic, CPU-friendly runs and a recruiter-friend
 
 Ship-focused comparison panel from the public HRSID JPG set:
 
-![Ship-centered denoiser comparison](screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png)
+![Ship-centered denoiser comparison](screenshots/hero/20260411_hero_ship_04_P0130_1800_2600_3600_4400.png)
 
 ## Dataset Statement
 
@@ -30,7 +30,7 @@ Examples from the current release:
 
 - `20260410_baseline_p128_b4_e20_s300_seed1337`
 - `20260410_n2n_p128_b4_e20_s300_seed1337`
-- `20260410_merlinmask_p128_b4_e20_s300_seed1337`
+- `20260411_merlinmask_p128_b4_e20_s300_seed1337`
 
 ## Methods
 
@@ -62,18 +62,10 @@ Exact commands:
 ```bash
 python scripts/train_baseline.py --epochs 20
 python scripts/train_noise2noise.py --epochs 20
-python scripts/train_merlin_masked.py --epochs 20
+python scripts/train_merlin_masked.py --epochs 20 --mask-mode block --replace noise --block-size 8 --num-blocks 8
 ```
 
-Optional later MERLIN visual improvement to try:
-
-- block masks plus noise replacement
-
-For example:
-
-```bash
-python scripts/train_merlin_masked.py --epochs 20 --mask-mode block --replace noise
-```
+The current MERLIN release defaults already use block masks plus noisy perturbation replacement.
 
 ## Purge Old Artifacts
 
@@ -121,9 +113,11 @@ streamlit run apps/streamlit_app.py
 The app now:
 
 - defaults to `checkpoints/best/baseline_best.pt`
-- supports `Compare all 3` using `baseline_best`, `n2n_best`, and `merlinmask_best`
+- opens with `Compare all 3` enabled using `baseline_best`, `n2n_best`, and `merlinmask_best`
+- defaults to the ship-focused raw crop mode when public HRSID annotations are available
 - supports deterministic fixed validation-patch sampling via `Fixed sample id`
 - supports `Ship-focused raw crop` mode using public HRSID annotations for clearer, more human-readable screenshots
+- previews MERLIN with the mask config stored in the selected checkpoint
 - keeps a lightweight raw-JPG crop mode when local public HRSID JPG files are present
 
 Screenshot assets and capture notes live under `screenshots/`, with the current shot plan in `screenshots/SHOTLIST.md`.
@@ -131,7 +125,8 @@ Screenshot assets and capture notes live under `screenshots/`, with the current 
 To regenerate the ship-centered hero panels used in the screenshot pack:
 
 ```bash
-python scripts/export_hero_shots.py
+python scripts/export_hero_shots.py --date-str 20260411
+python scripts/export_metric_plots.py --date-str 20260411
 ```
 
 ## Results
@@ -142,9 +137,9 @@ Latest scripted release results pulled from `best_epoch.json`:
 |---|---|---:|---:|---:|---|
 | baseline | `20260410_baseline_p128_b4_e20_s300_seed1337` | 13 | 23.66 | 0.834 | `checkpoints/best/baseline_best.pt` |
 | n2n | `20260410_n2n_p128_b4_e20_s300_seed1337` | 17 | 23.66 | 0.834 | `checkpoints/best/n2n_best.pt` |
-| merlinmask | `20260410_merlinmask_p128_b4_e20_s300_seed1337` | 17 | 18.84 | 0.474 | `checkpoints/best/merlinmask_best.pt` |
+| merlinmask | `20260411_merlinmask_p128_b4_e20_s300_seed1337` | 17 | 19.65 | 0.614 | `checkpoints/best/merlinmask_best.pt` |
 
-In this 128-patch, 20-epoch CPU run, the baseline and Noise2Noise models are effectively tied on proxy metrics, while MERLIN-mask still demonstrates the self-supervised mechanism but trails on proxy-clean quality.
+In this 128-patch, 20-epoch CPU run, the baseline and Noise2Noise models are effectively tied on proxy metrics. The refreshed MERLIN block-noise run still trails those two on proxy-clean PSNR, but it improves substantially over the earlier MERLIN release and produces visibly sharper ship-focused demo outputs.
 
 ## Model Zoo
 
@@ -162,7 +157,7 @@ Run-specific checkpoints:
 |---|---|
 | `20260410_baseline_p128_b4_e20_s300_seed1337` | `checkpoints/20260410_baseline_p128_b4_e20_s300_seed1337/` |
 | `20260410_n2n_p128_b4_e20_s300_seed1337` | `checkpoints/20260410_n2n_p128_b4_e20_s300_seed1337/` |
-| `20260410_merlinmask_p128_b4_e20_s300_seed1337` | `checkpoints/20260410_merlinmask_p128_b4_e20_s300_seed1337/` |
+| `20260411_merlinmask_p128_b4_e20_s300_seed1337` | `checkpoints/20260411_merlinmask_p128_b4_e20_s300_seed1337/` |
 
 ## Repo Layout
 

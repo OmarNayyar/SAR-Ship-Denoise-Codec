@@ -55,11 +55,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", type=str, default="cpu")
     parser.add_argument("--train-cache", type=str, default="")
     parser.add_argument("--val-cache", type=str, default="")
-    parser.add_argument("--mask-mode", type=str, default="pixel", choices=["pixel", "block"])
+    parser.add_argument("--mask-mode", type=str, default="block", choices=["pixel", "block"])
     parser.add_argument("--mask-p", type=float, default=0.05)
     parser.add_argument("--block-size", type=int, default=8)
-    parser.add_argument("--num-blocks", type=int, default=16)
-    parser.add_argument("--replace", type=str, default="mean", choices=["zero", "mean", "noise"])
+    parser.add_argument("--num-blocks", type=int, default=8)
+    parser.add_argument("--replace", type=str, default="noise", choices=["zero", "mean", "noise"])
+    parser.add_argument("--noise-sigma", type=float, default=0.10)
     parser.add_argument("--date-str", type=str, default="")
     return parser.parse_args()
 
@@ -92,6 +93,7 @@ def main() -> None:
         block_size=args.block_size,
         num_blocks=args.num_blocks,
         replace=args.replace,
+        noise_sigma=args.noise_sigma,
     )
 
     run_name = make_run_id(

@@ -1,0 +1,213 @@
+{
+  "corrupt_config": {
+    "add_sigma": 0.02,
+    "clip_max": 1.0,
+    "clip_min": 0.0,
+    "mult_sigma": 0.2
+  },
+  "extra": {
+    "train_cache": "data\\processed\\patch_cache\\train_p128_n8000_seed1337_max600.pt",
+    "val_cache": "data\\processed\\patch_cache\\val_p128_n2000_seed13682_max200.pt"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "epoch_time_s": 174.53309969999827,
+      "params_count": 465953.0,
+      "train_loss": 0.0030454044028495747,
+      "val_loss": 0.0018583633747184648,
+      "val_psnr": 19.10407100447774,
+      "val_ssim": 0.5597923470383162
+    },
+    {
+      "epoch": 2,
+      "epoch_time_s": 176.41660250001587,
+      "params_count": 465953.0,
+      "train_loss": 0.0020869796501938255,
+      "val_loss": 0.0014524596981937065,
+      "val_psnr": 18.337935855466988,
+      "val_ssim": 0.5335209593165431
+    },
+    {
+      "epoch": 3,
+      "epoch_time_s": 172.98732820001896,
+      "params_count": 465953.0,
+      "train_loss": 0.0022392226778902113,
+      "val_loss": 0.0014143125143600628,
+      "val_psnr": 18.324983549515004,
+      "val_ssim": 0.5240796925174156
+    },
+    {
+      "epoch": 4,
+      "epoch_time_s": 173.80596629995853,
+      "params_count": 465953.0,
+      "train_loss": 0.0018680778238922358,
+      "val_loss": 0.0014376206679735332,
+      "val_psnr": 19.14550936713587,
+      "val_ssim": 0.5676300138517459
+    },
+    {
+      "epoch": 5,
+      "epoch_time_s": 172.65582639991771,
+      "params_count": 465953.0,
+      "train_loss": 0.001782156741246581,
+      "val_loss": 0.0012128318306640722,
+      "val_psnr": 19.122132685298673,
+      "val_ssim": 0.5706853567250486
+    },
+    {
+      "epoch": 6,
+      "epoch_time_s": 178.24723620002624,
+      "params_count": 465953.0,
+      "train_loss": 0.0019467784685548396,
+      "val_loss": 0.0013860653579467908,
+      "val_psnr": 18.767016831346083,
+      "val_ssim": 0.5578112597681731
+    },
+    {
+      "epoch": 7,
+      "epoch_time_s": 172.11975279997569,
+      "params_count": 465953.0,
+      "train_loss": 0.0019072978132559607,
+      "val_loss": 0.001306921742274426,
+      "val_psnr": 18.75017407337635,
+      "val_ssim": 0.5464241246519393
+    },
+    {
+      "epoch": 8,
+      "epoch_time_s": 172.46198650007136,
+      "params_count": 465953.0,
+      "train_loss": 0.0017871821087707455,
+      "val_loss": 0.0012554240911267698,
+      "val_psnr": 18.73566659740111,
+      "val_ssim": 0.5426226691393599
+    },
+    {
+      "epoch": 9,
+      "epoch_time_s": 185.53438949992415,
+      "params_count": 465953.0,
+      "train_loss": 0.0018482343299547211,
+      "val_loss": 0.0012912869254359976,
+      "val_psnr": 19.042777414387302,
+      "val_ssim": 0.5713888764933946
+    },
+    {
+      "epoch": 10,
+      "epoch_time_s": 208.79398960003164,
+      "params_count": 465953.0,
+      "train_loss": 0.0018233665672596545,
+      "val_loss": 0.001295105754164979,
+      "val_psnr": 19.199305321095338,
+      "val_ssim": 0.5756765293914706
+    },
+    {
+      "epoch": 11,
+      "epoch_time_s": 179.52168549993075,
+      "params_count": 465953.0,
+      "train_loss": 0.0018105159715438883,
+      "val_loss": 0.0014206711805891245,
+      "val_psnr": 19.509008079685177,
+      "val_ssim": 0.6009575547822109
+    },
+    {
+      "epoch": 12,
+      "epoch_time_s": 179.37052899994887,
+      "params_count": 465953.0,
+      "train_loss": 0.0018426506463826325,
+      "val_loss": 0.0014105560217285529,
+      "val_psnr": 18.654777325944277,
+      "val_ssim": 0.5076739783977481
+    },
+    {
+      "epoch": 13,
+      "epoch_time_s": 177.15678949991707,
+      "params_count": 465953.0,
+      "train_loss": 0.0019559580592128137,
+      "val_loss": 0.0012955181865254416,
+      "val_psnr": 17.963984452914936,
+      "val_ssim": 0.5127901725076107
+    },
+    {
+      "epoch": 14,
+      "epoch_time_s": 178.89883990003727,
+      "params_count": 465953.0,
+      "train_loss": 0.0018466613934530567,
+      "val_loss": 0.00133110191533342,
+      "val_psnr": 19.091379966257392,
+      "val_ssim": 0.5852741681444642
+    },
+    {
+      "epoch": 15,
+      "epoch_time_s": 181.72925179998856,
+      "params_count": 465953.0,
+      "train_loss": 0.0017636947688879445,
+      "val_loss": 0.0013214563352521508,
+      "val_psnr": 19.421528902621063,
+      "val_ssim": 0.5871244195087877
+    },
+    {
+      "epoch": 16,
+      "epoch_time_s": 177.51164609997068,
+      "params_count": 465953.0,
+      "train_loss": 0.001843940486238959,
+      "val_loss": 0.0012139766177278943,
+      "val_psnr": 19.376983910647265,
+      "val_ssim": 0.589689121260947
+    },
+    {
+      "epoch": 17,
+      "epoch_time_s": 183.23277330002747,
+      "params_count": 465953.0,
+      "train_loss": 0.0017796511265138785,
+      "val_loss": 0.0011802669285680167,
+      "val_psnr": 19.65424073497289,
+      "val_ssim": 0.6136855834492267
+    },
+    {
+      "epoch": 18,
+      "epoch_time_s": 178.60916430002544,
+      "params_count": 465953.0,
+      "train_loss": 0.0018516501396273572,
+      "val_loss": 0.001280071348475758,
+      "val_psnr": 19.593118103640784,
+      "val_ssim": 0.6086742863222369
+    },
+    {
+      "epoch": 19,
+      "epoch_time_s": 183.91530140000395,
+      "params_count": 465953.0,
+      "train_loss": 0.0018596546115198483,
+      "val_loss": 0.0012079691889230163,
+      "val_psnr": 19.380493379302166,
+      "val_ssim": 0.5860895644825084
+    },
+    {
+      "epoch": 20,
+      "epoch_time_s": 165.33156820002478,
+      "params_count": 465953.0,
+      "train_loss": 0.0017719724388249839,
+      "val_loss": 0.0012603995827957988,
+      "val_psnr": 19.451012280860475,
+      "val_ssim": 0.5922834960911793
+    }
+  ],
+  "mask_config": {
+    "block_size": 8,
+    "mode": "block",
+    "noise_sigma": 0.1,
+    "num_blocks": 8,
+    "p": 0.05,
+    "replace": "noise"
+  },
+  "method": "merlinmask",
+  "run_name": "20260411_merlinmask_p128_b4_e20_s300_seed1337",
+  "train_config": {
+    "batch": 4,
+    "device": "cpu",
+    "epochs": 20,
+    "lr": 0.001,
+    "patch": 128,
+    "seed": 1337,
+    "steps_per_epoch": 300
+  }
+}

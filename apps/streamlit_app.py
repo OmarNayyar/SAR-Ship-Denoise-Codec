@@ -17,7 +17,7 @@ from PIL import Image
 
 from src.config.experiment_config import CorruptConfig, MaskConfig
 from src.eval.metrics import psnr_batch_torch, ssim_batch_torch
-from src.infer.load_model import load_unet_from_checkpoint
+from src.infer.load_model import checkpoint_mask_config, load_checkpoint_payload, load_unet_from_checkpoint
 from src.infer.predict import build_a_eval, build_a_eval_masked, run_model_on_patch
 from src.infer.preprocess import to_tensor_gray
 from src.train.trainer import find_patch_cache, load_patch_cache
@@ -70,12 +70,11 @@ def best_checkpoint_path(method: str) -> Path:
 
 
 def checkpoint_patch_size(ckpt_path: Path) -> int:
-    payload = torch.load(ckpt_path, map_location="cpu")
-    if isinstance(payload, dict):
-        train_cfg = payload.get("train_config") or payload.get("cfg") or {}
-        patch = train_cfg.get("patch") or train_cfg.get("patch_size") or train_cfg.get("PATCH")
-        if patch:
-            return int(patch)
+    payload = load_checkpoint_payload(ckpt_path, device="cpu")
+    train_cfg = payload.get("train_config") or payload.get("cfg") or {}
+    patch = train_cfg.get("patch") or train_cfg.get("patch_size") or train_cfg.get("PATCH")
+    if patch:
+        return int(patch)
     name = ckpt_path.as_posix()
     if "_p192_" in name or "patch192" in name:
         return 192
@@ -95,6 +94,12 @@ def display_label(ckpt_path: Path) -> str:
     if ckpt_path.parent.name == "best":
         return ckpt_path.stem
     return f"{ckpt_path.parent.name} / {ckpt_path.name}"
+
+
+def merlin_mask_defaults(ckpt_path: Path | None) -> MaskConfig:
+    if ckpt_path is None or not ckpt_path.exists():
+        return MaskConfig()
+    return checkpoint_mask_config(ckpt_path, device="cpu") or MaskConfig()
 
 
 def discover_checkpoint_options() -> list[tuple[str, Path]]:
@@ -207,9 +212,11 @@ def main() -> None:
     st.session_state.setdefault("sample_cursor", 0)
 
     with st.sidebar:
-        compare_all = st.toggle("Compare all 3", value=False)
+        compare_all = st.toggle("Compare all 3", value=True)
         selected_index = single_model_default_index(options)
         selected_path = options[selected_index][1]
+        merlin_best_path = best_checkpoint_path("merlinmask")
+        merlin_defaults = merlin_mask_defaults(merlin_best_path)
 
         if not compare_all:
             selected_label = st.selectbox(
@@ -219,6 +226,8 @@ def main() -> None:
                 format_func=lambda item: item[0],
             )
             selected_path = selected_label[1]
+            if checkpoint_method(selected_path) == "merlinmask":
+                merlin_defaults = merlin_mask_defaults(selected_path)
 
         preset_name = st.selectbox("Corruption preset", list(preset_options.keys()), index=1)
         seed = int(st.number_input("Seed", min_value=0, value=1337, step=1))
@@ -231,16 +240,44 @@ def main() -> None:
             source_options.append("Random raw JPG crop")
         if has_ship_focus:
             source_options.append("Ship-focused raw crop")
+        source_index = source_options.index("Ship-focused raw crop") if "Ship-focused raw crop" in source_options else 0
         source_mode = st.radio(
             "Sample source",
             source_options,
-            index=0,
+            index=source_index,
         )
 
-        mask_mode = st.selectbox("MERLIN mask mode", ["pixel", "block"], index=0)
-        mask_p = st.slider("MERLIN mask p", min_value=0.01, max_value=0.25, value=0.05, step=0.01)
-        block_size = st.slider("MERLIN block size", min_value=2, max_value=32, value=8, step=2)
-        replace = st.selectbox("MERLIN replace", ["mean", "zero", "noise"], index=0)
+        mask_mode = st.selectbox(
+            "MERLIN mask mode",
+            ["pixel", "block"],
+            index=["pixel", "block"].index(merlin_defaults.mode),
+        )
+        mask_p = st.slider("MERLIN mask p", min_value=0.01, max_value=0.25, value=float(merlin_defaults.p), step=0.01)
+        block_size = st.slider(
+            "MERLIN block size",
+            min_value=2,
+            max_value=32,
+            value=int(merlin_defaults.block_size),
+            step=2,
+        )
+        num_blocks = st.slider(
+            "MERLIN num blocks",
+            min_value=1,
+            max_value=32,
+            value=int(merlin_defaults.num_blocks),
+            step=1,
+        )
+        replace = st.selectbox(
+            "MERLIN replace",
+            ["mean", "zero", "noise"],
+            index=["mean", "zero", "noise"].index(merlin_defaults.replace),
+        )
+
+        st.caption(
+            f"MERLIN preview defaults follow checkpoint config: "
+            f"`{merlin_defaults.mode}`, `replace={merlin_defaults.replace}`, "
+            f"`block={merlin_defaults.block_size}`, `blocks={merlin_defaults.num_blocks}`"
+        )
 
         if st.button("Next random raw crop", width='stretch'):
             st.session_state["sample_cursor"] += 1
@@ -269,7 +306,14 @@ def main() -> None:
         sample_token = sample_cursor
 
     corrupt_cfg = preset_options[preset_name]
-    mask_cfg = MaskConfig(mode=mask_mode, p=float(mask_p), block_size=int(block_size), replace=replace)
+    mask_cfg = MaskConfig(
+        mode=mask_mode,
+        p=float(mask_p),
+        block_size=int(block_size),
+        num_blocks=int(num_blocks),
+        replace=replace,
+        noise_sigma=merlin_defaults.noise_sigma,
+    )
     a_eval = build_a_eval(clean, idx=sample_token, corrupt_cfg=corrupt_cfg, seed=seed + 9999)
     a_eval_masked, mask = build_a_eval_masked(a_eval, idx=sample_token, mask_cfg=mask_cfg, seed=seed + 4242)
 

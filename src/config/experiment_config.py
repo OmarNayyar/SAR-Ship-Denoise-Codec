@@ -37,9 +37,9 @@ class CorruptConfig:
 
 @dataclass(frozen=True)
 class MaskConfig:
-    mode: Literal["pixel", "block"] = "pixel"
+    mode: Literal["pixel", "block"] = "block"
     p: float = 0.05
     block_size: int = 8
-    num_blocks: int = 16
-    replace: Literal["zero", "mean", "noise"] = "mean"
+    num_blocks: int = 8
+    replace: Literal["zero", "mean", "noise"] = "noise"
     noise_sigma: float = 0.10

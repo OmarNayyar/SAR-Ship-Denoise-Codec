@@ -9,9 +9,10 @@
         800.0,
         653.0
       ],
+      "compare_panel_path": "screenshots/streamlit/20260411_streamlit_ship_focus_compare_all_id00_P0130_2400_3200_4800_5600.png",
       "file_name": "P0130_2400_3200_4800_5600.jpg",
       "image_id": 5341,
-      "panel_path": "screenshots/hero/20260410_hero_ship_01_P0130_2400_3200_4800_5600.png",
+      "panel_path": "screenshots/hero/20260411_hero_ship_01_P0130_2400_3200_4800_5600.png",
       "rank": 1
     },
     {
@@ -23,9 +24,10 @@
         666.0,
         513.0
       ],
+      "compare_panel_path": "screenshots/streamlit/20260411_streamlit_ship_focus_compare_all_id01_P0130_3600_4400_6600_7400.png",
       "file_name": "P0130_3600_4400_6600_7400.jpg",
       "image_id": 5342,
-      "panel_path": "screenshots/hero/20260410_hero_ship_02_P0130_3600_4400_6600_7400.png",
+      "panel_path": "screenshots/hero/20260411_hero_ship_02_P0130_3600_4400_6600_7400.png",
       "rank": 2
     },
     {
@@ -37,9 +39,10 @@
         532.0,
         439.0
       ],
+      "compare_panel_path": "screenshots/streamlit/20260411_streamlit_ship_focus_compare_all_id02_P0130_4200_5000_7200_8000.png",
       "file_name": "P0130_4200_5000_7200_8000.jpg",
       "image_id": 5343,
-      "panel_path": "screenshots/hero/20260410_hero_ship_03_P0130_4200_5000_7200_8000.png",
+      "panel_path": "screenshots/hero/20260411_hero_ship_03_P0130_4200_5000_7200_8000.png",
       "rank": 3
     },
     {
@@ -51,9 +54,10 @@
         699.0,
         539.0
       ],
+      "compare_panel_path": "screenshots/streamlit/20260411_streamlit_ship_focus_compare_all_id03_P0130_1800_2600_3600_4400.png",
       "file_name": "P0130_1800_2600_3600_4400.jpg",
       "image_id": 5339,
-      "panel_path": "screenshots/hero/20260410_hero_ship_04_P0130_1800_2600_3600_4400.png",
+      "panel_path": "screenshots/hero/20260411_hero_ship_04_P0130_1800_2600_3600_4400.png",
       "rank": 4
     }
   ]

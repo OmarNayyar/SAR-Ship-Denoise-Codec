@@ -1,0 +1,10 @@
+{
+  "best_epoch": 17,
+  "checkpoint_path": "checkpoints\\best\\merlinmask_best.pt",
+  "epoch_time_s": 183.23277330002747,
+  "method": "merlinmask",
+  "run_id": "20260411_merlinmask_p128_b4_e20_s300_seed1337",
+  "val_loss": 0.0011802669285680167,
+  "val_psnr": 19.65424073497289,
+  "val_ssim": 0.6136855834492267
+}

@@ -75,7 +75,7 @@ def build_patch_tensor_from_images(
     patches: List[torch.Tensor] = []
 
     # Cache loaded images in-memory for speed (still reasonable on 32GB RAM if capped)
-    # If you set max_images to ~500, you’ll be fine.
+    # If you set max_images to ~500, you'll be fine.
     loaded: List[torch.Tensor] = []
     for p in image_paths:
         loaded.append(load_grayscale_tensor_01(p))
@@ -261,8 +261,10 @@ def apply_mask_replace(
     elif replace == "mean":
         repl = torch.full_like(x, float(x.mean().item()))
     elif replace == "noise":
+        # Use a noisy perturbation of the current masked region so the model sees
+        # a plausible local structure without preserving exact pixel identity.
         n = rng.normal(loc=0.0, scale=float(noise_sigma), size=tuple(x.shape))
-        repl = torch.from_numpy(n.astype(np.float32))
+        repl = x + torch.from_numpy(n.astype(np.float32)).to(dtype=x.dtype)
         repl = torch.clamp(repl, 0.0, 1.0)
     else:
         raise ValueError(f"Unknown replace strategy: {replace}")

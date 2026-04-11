@@ -15,16 +15,17 @@ Build a CV-safe, public-data-only repo that compares three denoising strategies 
 
 ## What Worked Best
 
-Noise2Noise remains the strongest method in this proxy setup, with the best reported validation PSNR and SSIM against cleanProxy. The baseline is a useful reference, while MERLIN-masked shows the self-supervised blind-spot idea clearly but lags behind Noise2Noise with the current short CPU budget.
+Noise2Noise remains the strongest method in this proxy setup, with the best reported validation PSNR and SSIM against cleanProxy. The baseline is a useful reference, while the refreshed MERLIN block-noise run now shows the self-supervised blind-spot idea more convincingly and improves substantially over the earlier MERLIN release.
 
 ## What I Learned
 
 - deterministic eval corruption is important when comparing proxy-supervised and self-supervised denoisers fairly
 - public intensity-only SAR JPG can still support a credible denoising comparison project, as long as the cleanProxy limitation is stated honestly
 - small shared utilities make notebooks feel like a real project quickly without a heavy refactor
+- for MERLIN-style demos, the exact masking and replacement strategy matters a lot for both perceived sharpness and proxy metrics
 
 ## Next Steps
 
-- rerun all three scripts under the new standardized run names to refresh local artifacts
-- tune MERLIN masking strategy with block masks, replacement noise, or longer training
+- rerun baseline and Noise2Noise only if you want a fully same-day artifact refresh
+- try larger blind-spot ablations only if you are comfortable trading compute time for extra experimentation
 - add a compact experiment registry or leaderboard summary once more scripted runs are completed
