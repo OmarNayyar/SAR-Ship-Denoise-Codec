@@ -8,6 +8,10 @@ Public-data-only, CV-safe repo for comparing three denoising strategies on inten
 
 Everything is set up for deterministic, CPU-friendly runs and a recruiter-friendly Streamlit demo.
 
+Final IEEE-style report:
+
+- `research_paper/OmarNayyar_SAR_Denoising_IEEE_Report.pdf`
+
 ## Visual Preview
 
 Ship-focused comparison panel from the public HRSID JPG set:
